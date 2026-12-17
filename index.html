@@ -951,7 +951,8 @@ svg { display: block; flex-shrink: 0; }
   if (inTelegram) {
     tg.ready()
     tg.expand()
-    if (['android', 'ios'].includes(tg.platform) && tg.isVersionAtLeast?.('8.0')) { try { tg.requestFullscreen() } catch {} }
+    // Barcha Telegram ilovalarida (telefon va Desktop) toʻliq ekran, Bot API 8.0+
+    if (tg.isVersionAtLeast?.('8.0')) { try { tg.requestFullscreen() } catch {} }
     if (tg.isVersionAtLeast?.('7.7')) tg.disableVerticalSwipes()
     tg.BackButton.onClick(() => { location.hash = '' })
   }
