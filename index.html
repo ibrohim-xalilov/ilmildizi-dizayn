@@ -71,6 +71,11 @@
   --left-inset: var(--tg-safe-area-inset-left, env(safe-area-inset-left, 0px));
   --right-inset: var(--tg-safe-area-inset-right, env(safe-area-inset-right, 0px));
 }
+/* Keng ekranda (desktop) Telegram tugmalari konteyner tashqarisida qoladi: ular uchun padding kerak emas.
+   Planshet va telefonda (1420px dan tor) padding saqlanadi. */
+@media (min-width: 1420px) {
+  :root { --top-inset: var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)); }
+}
 
 /* =====================================================================
    2. ASOS
@@ -375,6 +380,39 @@ svg { display: block; flex-shrink: 0; }
 .faq .plus { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); color: var(--ink-2); transition: transform .2s, background .2s; flex-shrink: 0; }
 .faq details[open] .plus { transform: rotate(45deg); background: var(--green); color: var(--on-green); }
 .faq details p { padding: 0 20px 20px; color: var(--ink-2); }
+
+/* FAQ — Ildizbek bilan suhbat */
+.faqx { display: grid; gap: 22px; max-width: 1000px; margin: 0 auto; grid-template-areas: 'side' 'chat' 'more'; }
+.faqx-side { grid-area: side; } .faqx-chat { grid-area: chat; } .faqx-more { grid-area: more; justify-self: start; }
+@media (min-width: 900px) { .faqx { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); grid-template-rows: auto 1fr; grid-template-areas: 'side chat' 'more chat'; column-gap: 28px; row-gap: 14px; align-items: start; } }
+.faqx-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.faqx-hint { color: var(--muted); font-weight: 600; }
+.faqx-qs { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin: 0 -20px; padding: 2px 20px 8px; }
+.faqx-q { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 16px; text-align: left;
+  border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 3px 0 var(--edge); font-weight: 700; font-size: 15.5px; color: var(--ink-2); white-space: nowrap;
+  transition: transform .08s, box-shadow .08s, border-color .15s, background .15s; }
+.faqx-q .ico { color: var(--muted); }
+.faqx-q:hover { border-color: color-mix(in srgb, var(--ink) 25%, var(--line)); }
+.faqx-q:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.faqx-q.on { border-color: var(--green); background: var(--green-50); color: var(--ink); box-shadow: 0 3px 0 var(--green-e); }
+.faqx-q.on .ico { color: var(--green-t); }
+@media (min-width: 900px) {
+  .faqx-qs { flex-direction: column; overflow: visible; margin: 0; padding: 0; }
+  .faqx-q { white-space: normal; width: 100%; }
+}
+.faqx-chat { display: flex; flex-direction: column; min-height: 340px; overflow: hidden; }
+.faqx-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); line-height: 1.25; }
+.faqx-head b { display: block; font-weight: 800; }
+.faqx-head div > span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.faqx-head div > span i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.faqx-body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 18px; background: var(--surface-2); }
+.faqx-body .msg { font-size: 15.5px; line-height: 1.5; max-width: 90%; animation: pop .25s ease both; }
+.faqx-body .msg.me { animation-delay: 0s; }
+.typing { display: inline-flex; gap: 4px; align-items: center; padding: 14px 16px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .faqx-body .msg, .typing i { animation: none; } }
 
 /* Yakuniy */
 .final { position: relative; overflow: hidden; border-radius: 28px; padding: 44px 24px; text-align: center; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 4px 0 var(--edge); display: flex; flex-direction: column; align-items: center; gap: 16px; }
@@ -744,12 +782,32 @@ svg { display: block; flex-shrink: 0; }
   <section class="sec" id="savollar">
     <div class="wrap">
       <div class="sec-head"><span class="kicker">Savollar</span><h2 class="h2">Ko‘p so‘raladi</h2></div>
-      <div class="faq">
-        <details open><summary>Sinov rostdan bepulmi?<span class="plus"><i data-lucide="plus" class="ico s18"></i></span></summary><p>Ha. Diagnostik sinovni ro‘yxatdan o‘tmasdan yechasiz. Bepul tarifda har kuni 10 ta mashq testi ham bor.</p></details>
-        <details><summary>Ball qanday hisoblanadi?<span class="plus"><i data-lucide="plus" class="ico s18"></i></span></summary><p>DTM testlari rasmiy formatga yaqin: 90 savol, maksimal 189 ball. Milliy sertifikat testlari Rasch modeli bo‘yicha baholanadi. Natija taxminiy va imtihondagi ballni kafolatlamaydi.</p></details>
-        <details><summary>Rasmiy sertifikat beradimi?<span class="plus"><i data-lucide="plus" class="ico s18"></i></span></summary><p>Yo‘q. Natijalar tayyorgarlik uchun. Rasmiy sertifikatni faqat Bilim va malakalarni baholash agentligi beradi.</p></details>
-        <details><summary>Liga va XP nima?<span class="plus"><i data-lucide="plus" class="ico s18"></i></span></summary><p>Har yechilgan test va kunlik vazifa XP beradi. Hafta oxirida eng faol ishtirokchilar yuqori ligaga ko‘tariladi.</p></details>
-        <details><summary>Qanday to‘layman?<span class="plus"><i data-lucide="plus" class="ico s18"></i></span></summary><p>Click, Payme, Uzum yoki istalgan bank ilovasi orqali, Uzcard yoki Humo bilan. Obuna to‘lov tasdiqlangach faollashadi.</p></details>
+      <div class="faqx">
+        <div class="faqx-side">
+          <p class="faqx-hint">Savolni tanlang — Ildizbek javob beradi.</p>
+          <div class="faqx-qs" role="tablist" aria-label="Savollar">
+          <button class="faqx-q on" data-faq="0" role="tab" aria-selected="true"><i data-lucide="message-circle" class="ico s18"></i><span>Sinov rostdan bepulmi?</span></button>
+          <button class="faqx-q" data-faq="1" role="tab" aria-selected="false"><i data-lucide="message-circle" class="ico s18"></i><span>Ball qanday hisoblanadi?</span></button>
+          <button class="faqx-q" data-faq="2" role="tab" aria-selected="false"><i data-lucide="message-circle" class="ico s18"></i><span>Rasmiy sertifikat beradimi?</span></button>
+          <button class="faqx-q" data-faq="3" role="tab" aria-selected="false"><i data-lucide="message-circle" class="ico s18"></i><span>Liga va XP nima?</span></button>
+          <button class="faqx-q" data-faq="4" role="tab" aria-selected="false"><i data-lucide="message-circle" class="ico s18"></i><span>Qanday to‘layman?</span></button>
+          </div>
+        </div>
+        <div class="card faqx-chat">
+          <div class="faqx-head"><slot-coach class="sm"></slot-coach><div><b>Ildizbek</b><span><i></i> onlayn · AI murabbiy</span></div></div>
+          <div class="faqx-body" data-faq-body aria-live="polite">
+            <div class="msg me">Sinov rostdan bepulmi?</div>
+            <div class="msg">Ha. Diagnostik sinovni ro‘yxatdan o‘tmasdan yechasiz. Bepul tarifda har kuni 10 ta mashq testi ham bor.</div>
+          </div>
+        </div>
+        <a class="candy c-soft faqx-more" href="https://t.me/ilmildiziuz_bot" target="_blank" rel="noreferrer"><i data-lucide="send" class="ico s18"></i> Boshqa savol? Botga yozing</a>
+        <div hidden data-faq-answers>
+          <p data-a="0">Ha. Diagnostik sinovni ro‘yxatdan o‘tmasdan yechasiz. Bepul tarifda har kuni 10 ta mashq testi ham bor.</p>
+          <p data-a="1">DTM testlari rasmiy formatga yaqin: 90 savol, maksimal 189 ball. Milliy sertifikat testlari Rasch modeli bo‘yicha baholanadi. Natija taxminiy va imtihondagi ballni kafolatlamaydi.</p>
+          <p data-a="2">Yo‘q. Natijalar tayyorgarlik uchun. Rasmiy sertifikatni faqat Bilim va malakalarni baholash agentligi beradi.</p>
+          <p data-a="3">Har yechilgan test va kunlik vazifa XP beradi. Hafta oxirida eng faol ishtirokchilar yuqori ligaga ko‘tariladi.</p>
+          <p data-a="4">Click, Payme, Uzum yoki istalgan bank ilovasi orqali, Uzcard yoki Humo bilan. Obuna to‘lov tasdiqlangach faollashadi.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1039,6 +1097,22 @@ svg { display: block; flex-shrink: 0; }
       bubble.textContent = ok ? 'To‘g‘ri. +10 XP. Davom etamiz — qolgan 11 ta savol ballingizni ko‘rsatadi.' : 'To‘g‘ri javob: 1336-yil. Shunday mavzularni topish uchun sinov aynan kerak.'
       bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop')
       quiz.querySelector('[data-next]').hidden = false
+      return
+    }
+
+    // FAQ: savol tanlanadi, Ildizbek javob beradi
+    const fq = t.closest('[data-faq]')
+    if (fq) {
+      fq.parentElement.querySelectorAll('[data-faq]').forEach((b) => { const on = b === fq; b.classList.toggle('on', on); b.setAttribute('aria-selected', on) })
+      const body = document.querySelector('[data-faq-body]')
+      const q = fq.querySelector('span').textContent
+      const a = document.querySelector(`[data-a="${fq.dataset.faq}"]`).textContent
+      const me = document.createElement('div'); me.className = 'msg me'; me.textContent = q
+      const typing = document.createElement('div'); typing.className = 'msg typing'; typing.innerHTML = '<i></i><i></i><i></i>'
+      body.replaceChildren(me, typing)
+      clearTimeout(window.__faqT)
+      window.__faqT = setTimeout(() => { const ans = document.createElement('div'); ans.className = 'msg'; ans.textContent = a; typing.replaceWith(ans) }, 550)
+      if (innerWidth < 900) document.querySelector('.faqx-chat').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
       return
     }
 
