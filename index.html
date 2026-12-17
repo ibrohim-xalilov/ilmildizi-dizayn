@@ -77,6 +77,9 @@
    ===================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* Scrollbar koʻrinmaydi, aylantirish ishlayveradi */
+html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+::-webkit-scrollbar { display: none; width: 0; height: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(90px + var(--top-inset)); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100svh;
@@ -951,8 +954,12 @@ svg { display: block; flex-shrink: 0; }
   if (inTelegram) {
     tg.ready()
     tg.expand()
-    // Barcha Telegram ilovalarida (telefon va Desktop) toʻliq ekran, Bot API 8.0+
-    if (tg.isVersionAtLeast?.('8.0')) { try { tg.requestFullscreen() } catch {} }
+    // Barcha Telegram ilovalarida (telefon va Desktop) toʻliq ekran, Bot API 8.0+.
+    // Keskin oʻtish qoʻrqitmasligi uchun: avval sahifa va shriftlar chiziladi, keyin ~1 soniyadan soʻng.
+    const FULLSCREEN_DELAY = 1000
+    if (tg.isVersionAtLeast?.('8.0')) {
+      document.fonts.ready.then(() => setTimeout(() => { try { tg.requestFullscreen() } catch {} }, FULLSCREEN_DELAY))
+    }
     if (tg.isVersionAtLeast?.('7.7')) tg.disableVerticalSwipes()
     tg.BackButton.onClick(() => { location.hash = '' })
   }
